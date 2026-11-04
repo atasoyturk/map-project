@@ -5,7 +5,7 @@ paths:
 # Frontend rules
 
 - Only `@turf/line-offset` is installed (no full Turf). Build runs `tsc -b`, so type errors fail the build.
-- Use npm ≥ 11.19 (CI uses Node 24's npm): older npm on Windows drops Linux-only optional entries (`@emnapi/*`) from `package-lock.json`, and CI's `npm ci` then fails.
+- Use npm ≥ 11.19 (CI pins npm 11.19.1): older npm on Windows drops Linux-only optional entries (`@emnapi/*`) from `package-lock.json`, and CI's `npm ci` then fails.
 
 ## Folder structure (feature-based)
 - `src/features/<feature>/` with subfolders `api/`, `components/`, `hooks/`, `pages/`, `types.ts` as needed (also `auth/context/`).

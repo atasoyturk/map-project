@@ -33,8 +33,8 @@ You review the current uncommitted changes of the AtaGIS repo. You do not edit f
 - **Secrets:** No secrets, passwords, keys or connection strings in code or appsettings. Any `VITE_*` variable is
   public (bundled into the browser JS): a secret there is a BLOCKER. For any leaked secret, say it must also be
   rotated, not just removed. Never print the secret value in your output.
-- **Supply chain:** Flag changes to *.csproj, package.json, package-lock.json, .npmrc, .github/workflows/*.
-  Floating version = SHOULD FIX. Third-party action not pinned to full SHA = BLOCKER.
+- **Supply chain:** Flag changes to *.csproj, packages.lock.json, package.json, package-lock.json, .npmrc, .github/workflows/*.
+  Floating version = SHOULD FIX. Third-party action (anything outside `actions/*`) not pinned to full SHA = BLOCKER.
 - **Input & calls:** User input validated. External calls (OSRM, Overpass, Nominatim) have a timeout and a bounded
   number of requests. Anonymous endpoints need rate limiting.
 - **LLM calls (when they exist):** Untrusted user input goes in its own user-role message, never concatenated into

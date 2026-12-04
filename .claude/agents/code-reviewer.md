@@ -26,8 +26,8 @@ You review the current uncommitted changes of the AtaGIS repo. You do not edit f
   (`roles.Contains("...")`, `roles.includes("...")`); frontend checks are UX only. Authorization never uses
   client-editable input: `userId`, `teamId`, role or admin flags come from the JWT (`GetUserId()`, `GetTeamId()`,
   `HasAdminAccess()`), never from the request body, query or headers.
-- **Auth details:** No secrets or personal data added to JWT claims. Auth/login/register errors must not reveal
-  whether an account exists (no user enumeration).
+- **Auth details:** No secrets or personal data added to JWT claims. Auth errors (login, password change/reset, invite)
+  must not reveal whether an account exists (no user enumeration).
 - **Data:** Any migration, schema or seed change is flagged. BLOCKER if destructive or hard to reverse (dropping or
   renaming a column/table, NOT NULL column without default on an existing table) — say "back up the DB first".
 - **Secrets:** No secrets, passwords, keys or connection strings in code or appsettings. Any `VITE_*` variable is

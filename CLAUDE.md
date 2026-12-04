@@ -12,12 +12,17 @@
   (e.g. /next step 6, /config-audit step 3).
 
 ## Task intake
-- Check `planning/tasks.json` and only the directly relevant task/backlog files for overlap; do not audit the codebase.
-- If covered, report the existing task ID and stop. Otherwise, use the next unique ID and create/update only the task index and its short MD.
+- Tasks are GitHub Issues (public repo). Check overlap with `gh issue list --state all --search "<keywords>"` and only the
+  directly relevant issues, `planning/backlog.md` and `planning/security.md`; do not audit the codebase.
+- If covered, report the existing issue number and stop. Otherwise create one issue with `gh issue create`: exactly one
+  `phase:*` label, plus `hardening` / `bug` / `blocked` where they apply. Issue number order is priority order.
+- Exploitable details of a still-open weakness (versions, exposed ports, unvalidated parameters, bypasses, DoS recipes)
+  never go into an issue, a commit message or any committed file. Keep them in local `planning/security.md` (S entry)
+  until fixed; a public issue, if any, gets a sanitized body that points to the S entry.
 - Define the problem, expected behavior, scope, and up to 3 observable acceptance criteria. Do not prescribe implementation or test internals; leave those to `/next` planning.
 - Ask at most one question, only for a blocking product/security decision. Otherwise record the uncertainty for `/next`.
-- Respect the requested mode: plan-only means no edits; explicit task creation means task files only, no application code.
-- Validate the task entry and file path. Treat external LLM feedback as advisory; revise only for a material gap or contradiction, not speculative detail.
+- Respect the requested mode: plan-only means no edits; explicit task creation means the issue (or S entry) only, no application code.
+- Treat external LLM feedback as advisory; revise only for a material gap or contradiction, not speculative detail.
 
 ## How to work (always follow)
 1. **Think before coding.** State assumptions. If something is unclear or has several interpretations, ask before writing code.
@@ -30,14 +35,16 @@
 6. The rules in this file and `.claude/rules/` apply to new code; places where existing code breaks them are known inconsistencies — do not fix them unasked.
 7. Before committing, run the `code-reviewer` agent on the changes ONCE; fix every valid BLOCKER and in-scope SHOULD FIX. Do not re-run the reviewer in a loop; if you applied the fixes and the build passes, proceed to commit.
 8. Commit messages (Conventional Commits): `type(scope)?: imperative subject`, type one of
-   feat|fix|test|docs|refactor|ci|chore. Subject only. No "Co-Authored-By" or other trailers.
+   feat|fix|test|docs|refactor|ci|chore. Subject only, plus one `Closes #n` body line when the commit finishes
+   an issue. No "Co-Authored-By" or other trailers.
 9. Backend bug fixes start with a failing test that reproduces the bug; new backend logic ships with tests. A failing-first test must fail for the expected reason — read the error before writing the fix. If a test cannot be fixed in 2 attempts, STOP and ask the user to avoid infinite loops.
 
 ## Product
 Site-selection / location-analysis platform ("where should a chain open its next branch?").
 The fleet module (companies, vehicles, shipments, live simulation) is out of scope: kept, hidden, not extended.
 Transit stops are core (location report transit score), not part of the fleet module.
-Vision: `planning/vision.md`, tasks: `planning/tasks.json` (local, not in git — read the vision only for product, UX or scope decisions).
+Tasks: GitHub Issues. Local, not in git: `planning/vision.md` (read only for product, UX or scope decisions),
+`planning/backlog.md`, `planning/security.md`.
 Single-tenant: one separate installation per customer. Do not add TenantId or multi-customer logic.
 
 ## Commands

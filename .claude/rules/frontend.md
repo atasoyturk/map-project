@@ -27,7 +27,7 @@ paths:
 - Show/hide UI by permission: `const { hasPermission } = useAuth(); hasPermission("poi_create")`. Admin: `hasPermission("admin_access")`.
   Never add role-name checks (`roles.includes("...")`) — the role set will be simplified. For another user's or role's
   admin status (admin panel lists), use the `hasAdminAccess` field the admin API returns. The remaining "Kullanıcı"
-  role-name filters are known (D2 in `planning/tasks.json`); don't fix them unasked.
+  role-name filters are known (issue #10, D2); don't fix them unasked.
 - Unit tests (Vitest): co-located `*.test.ts` next to the source; no globals/jsdom. When moving a file, move its test with it.
 - Keep components thin: non-trivial logic (formatting, transforms, calculations)
   goes into pure helpers with co-located Vitest tests.

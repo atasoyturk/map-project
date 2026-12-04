@@ -1,6 +1,6 @@
 ---
 name: next
-description: Runs the AtaGIS work loop for one task — pick it from planning/tasks.json, plan, implement, verify, review, commit. Use when the user types /next or /next <TASK-ID> (e.g. /next T1).
+description: Runs the AtaGIS work loop for one task — pick it from GitHub Issues (or a planning/security.md entry), plan, implement, verify, review, commit. Use when the user types /next, /next <issue#> (e.g. /next 12) or /next S<n>.
 ---
 
 # /next — one task, start to finish
@@ -9,11 +9,17 @@ The user is the decision-maker and the browser tester. Everything else is your j
 Talk to the user in **Turkish**, briefly. Code, commits and planning files stay in English (UI text in Turkish).
 
 ## 1. Pick the task
-- Read `planning/tasks.json`. A `requires` id counts as done only if it is in `done`;
-  if it is in neither `tasks` nor `done`, stop and ask.
-- If a task id is given, use it; otherwise take the first task in array order with `status: "todo"` whose
-  `requires` ids are all in `done`. If a required id is still present, stop and tell the user which task blocks it.
-- Read only `planning/tasks/<id>.md`; `planning/backlog.md` only if the task points to it.
+- `/next S<n>`: work on that entry of `planning/security.md` (local only; see root CLAUDE.md Task intake).
+  If the file or entry is missing, stop and ask.
+- `/next <n>`: use issue #n. Otherwise list candidates:
+  `gh issue list --state open --search "-label:blocked sort:created-asc" --limit 100 --json number,title`
+  and take the lowest number whose blockers are all closed. Skip an issue already finished locally but not pushed
+  (`git log --oneline --grep="Closes #<n>$"` finds it) and remind the user to push. Blockers:
+  `gh api repos/atasoyturk/map-project/issues/<n>/dependencies/blocked_by` (exactly this, no extra flags — only
+  this form is allowed without a prompt); read `number` and `state` of each entry.
+  If a given issue has an open blocker or the `blocked` label, stop and tell the user which issue blocks it.
+- Read the issue with `gh issue view <n>`. If its body points to an S entry, read that entry in
+  `planning/security.md` too; `planning/backlog.md` only if the issue points to it.
 - Working tree must be clean and on `main`; create `fix/<short-name>` for bugs, `feat/<short-name>` otherwise.
 
 ## 2. Plan (gate 1 — wait for the user)
@@ -24,8 +30,9 @@ Talk to the user in **Turkish**, briefly. Code, commits and planning files stay 
 
 ## 3. Implement
 - Backup before migrations/data scripts: see root CLAUDE.md.
-- Problems outside the task: don't fix; add one line to `planning/backlog.md`, or a new task to `tasks.json` +
-  `tasks/<id>.md` if it is clearly separate work — tell the user.
+- Problems outside the task: don't fix; add one line to `planning/backlog.md`, or a new issue (root CLAUDE.md
+  Task intake) if it is clearly separate work — tell the user. An exploitable open weakness never becomes an
+  issue: add an S entry to `planning/security.md` instead.
 
 ## 4. Verify
 - Build, lint and test every side you touched with the commands in the root CLAUDE.md.
@@ -42,10 +49,12 @@ In Turkish, max 8 lines + test list:
 Do not commit until the user confirms the browser test passed.
 
 ## 6. Close
-- Delete the task's entry from `tasks`, append its id to `done`, and delete `planning/tasks/<id>.md`.
-- Commit (see root CLAUDE.md rule 8); 2–3 commits only for clearly separate parts.
-- `git checkout main`, merge, delete the branch locally. Do not push; tell the user to push.
-- End with one line: the next eligible task's id and title, and remind the user to run /clear before the next /next.
+- Commit (see root CLAUDE.md rule 8); 2–3 commits only for clearly separate parts. The last commit carries a
+  `Closes #n` body line; never put exploitable details in a commit message.
+- For an S entry (or an issue whose body points to one): fill its `Fixed in` with the commit hash in
+  `planning/security.md`.
+- `git checkout main`, merge, delete the branch locally. Do not push; tell the user to push (the issue closes on push).
+- End with one line: the next eligible issue's number and title, and remind the user to run /clear before the next /next.
 
 ## Stop and ask instead of guessing when
 - the task is ambiguous or has several reasonable interpretations,

@@ -1,5 +1,13 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(gh issue list:*)",
+      "Bash(gh issue view:*)",
+      "PowerShell(gh issue list:*)",
+      "PowerShell(gh issue view:*)",
+      "Bash(gh api repos/atasoyturk/map-project/issues/*/dependencies/blocked_by)",
+      "PowerShell(gh api repos/atasoyturk/map-project/issues/*/dependencies/blocked_by)"
+    ],
     "deny": [
       "Bash(docker rm:*)",
       "Bash(docker rmi:*)",
@@ -19,7 +27,13 @@
       "Bash(git push:*)",
       "PowerShell(git push:*)",
       "Bash(dotnet ef:*)",
-      "PowerShell(dotnet ef:*)"
+      "PowerShell(dotnet ef:*)",
+      "Bash(gh issue create:*)",
+      "Bash(gh issue edit:*)",
+      "Bash(gh issue close:*)",
+      "PowerShell(gh issue create:*)",
+      "PowerShell(gh issue edit:*)",
+      "PowerShell(gh issue close:*)"
     ]
   }
 }

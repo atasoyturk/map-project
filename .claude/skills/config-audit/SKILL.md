@@ -8,13 +8,16 @@ description: Audit the agent config (CLAUDE.md files, /next skill, code-reviewer
 Read-only until the user picks rows.
 
 ## 1. Audit
-Files: CLAUDE.md, .claude/rules/**, .claude/settings.json, .claude/skills/next/SKILL.md,
+Files: CLAUDE.md, SECURITY.md, .claude/rules/**, .claude/settings.json, .claude/skills/next/SKILL.md,
 .claude/agents/code-reviewer.md.
 
 - Find the last audit: `git log -1 -i --grep="sync agent config with code" --format=%H`.
   If found, verify only claims that mention paths in `git diff --stat <hash>..HEAD`; otherwise verify all.
 - Verify every concrete claim (paths, file/class/function names, routes, commands, flags, known exceptions,
   counts) with Grep/Glob. Open a source file only if a claim cannot be checked otherwise.
+- Issue references (`#n`): check with `gh issue view <n> --json state,title`; a missing or closed issue is stale.
+- These files are committed to a public repo: flag any exploitable detail of an open weakness in them. Never quote
+  `planning/security.md` in the report.
 - Do not run builds or tests.
 - Across these files, look for contradictions, the same rule stated twice, and lines that will go stale
   without adding value.

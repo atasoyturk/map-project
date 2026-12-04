@@ -2,6 +2,9 @@
 todo_gis.txt
 # planning notes (strategy, security)
 planning/
+# ZAP scan reports
+scripts/zap/reports/*
+!scripts/zap/reports/.gitkeep
 # dotenv files
 .env
 

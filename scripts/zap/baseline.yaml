@@ -1,0 +1,48 @@
+# ZAP baseline (passive) scan of the local API. Usage: see README.md in this folder.
+env:
+  contexts:
+    - name: atagis-api
+      urls:
+        - http://localhost:5130
+      includePaths:
+        - "http://localhost:5130.*"
+      # Endpoints that call public OSRM / Overpass. The OpenAPI job does not import excluded endpoints.
+      excludePaths:
+        - "http://localhost:5130/api/analysis/isochrone.*"
+        - "http://localhost:5130/api/analysis/location-report.*"
+        - "http://localhost:5130/api/thematic-map/.*"
+        - "http://localhost:5130/api/transit-route/.*/generate-route.*"
+        - "http://localhost:5130/api/transit-route/.*/stops/reorder.*"
+        - "http://localhost:5130/api/transit-stop.*"   # create/update/delete regenerate the route via OSRM
+        - "http://localhost:5130/api/poi/import-osm.*"
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  # The token comes from ZAP_AUTH_HEADER_VALUE (see README). Replacer rules are not used: ZAP does not
+  # substitute ${...} variables inside them.
+  # Auth probe: any authenticated user gets 200; a missing or bad token gives 401 and a job warning.
+  - type: requestor
+    requests:
+      - url: http://localhost:5130/api/poi-category/tree
+        name: auth probe
+        method: GET
+        responseCode: 200
+  - type: openapi
+    parameters:
+      apiUrl: http://localhost:5130/swagger/v1/swagger.json
+      context: atagis-api
+      targetUrl: http://localhost:5130
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: reports
+      reportFile: "{{yyyy-MM-dd}}-baseline"
+      reportTitle: AtaGIS API baseline scan
+    risks: [info, low, medium, high]
+    confidences: [low, medium, high, confirmed]

@@ -46,7 +46,7 @@
 Site-selection / location-analysis platform ("where should a chain open its next branch?").
 The fleet module (companies, vehicles, shipments, live simulation) is out of scope: kept, hidden, not extended.
 Transit stops are core (location report transit score), not part of the fleet module.
-Tasks: GitHub Issues. Local, not in git: `planning/vision.md` (read only for product, UX or scope decisions),
+Local, not in git: `planning/vision.md` (read only for product, UX or scope decisions),
 `planning/backlog.md`, `planning/security.md`.
 Single-tenant: one separate installation per customer. Do not add TenantId or multi-customer logic.
 

@@ -12,10 +12,12 @@ Files: CLAUDE.md, SECURITY.md, .claude/rules/**, .claude/settings.json, .claude/
 .claude/agents/code-reviewer.md.
 
 - Find the last audit: `git log -1 -i --grep="sync agent config with code" --format=%H`.
-  If found, verify only claims that mention paths in `git diff --stat <hash>..HEAD`; otherwise verify all.
+  If found, verify only claims that mention paths in `git diff --stat <hash>..HEAD`; otherwise use
+  `git diff --stat HEAD~20..HEAD`.
 - Verify every concrete claim (paths, file/class/function names, routes, commands, flags, known exceptions,
   counts) with Grep/Glob. Open a source file only if a claim cannot be checked otherwise.
-- Issue references (`#n`): check with `gh issue view <n> --json state,title`; a missing or closed issue is stale.
+- Issue references (`#n`): fetch once with `gh issue list --state all --limit 200 --json number,state,title` and
+  look each number up there; a missing or closed issue is stale.
   Old task IDs (letter + number) and `phase:*` labels are stale: issues are referenced by number, labels are `area:*`.
 - These files are committed to a public repo: flag any exploitable detail of an open weakness in them. Never quote
   `planning/security.md` in the report.
@@ -29,7 +31,6 @@ Files: CLAUDE.md, SECURITY.md, .claude/rules/**, .claude/settings.json, .claude/
 Table: file:line | problem | evidence (Grep/Glob result or file:line) | proposed text.
 Up to 3 rows, most urgent first; fewer is fine. If nothing qualifies, reply only 'No issues found.'
 Never add a row without evidence. Stop and wait.
-
 
 ## 3. Apply (only after the user picks rows)
 - Apply only the picked rows, exactly as approved. The user approves each config edit when prompted;

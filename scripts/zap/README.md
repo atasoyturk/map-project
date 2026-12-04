@@ -2,7 +2,7 @@
 
 `baseline.yaml` imports every operation from the dev Swagger and runs ZAP's passive rules on the responses.
 Only `http://localhost:5130` is in scope; Nominatim (called by the frontend) and endpoints that call public
-OSRM / Overpass are excluded. Active scan: only after E5 (rate limiting) and E8 (JWT cookie).
+OSRM / Overpass are excluded. Active scan: only after the open hardening work is done.
 
 The OpenAPI import sends real requests, including POST/PUT/DELETE, so even the baseline scan leaves
 junk rows in the database.
@@ -32,24 +32,8 @@ junk rows in the database.
      returned 200; a 401 there means the token was not sent or has expired);
    - the backend log shows `OnTokenValidated` user queries during the scan, not only before it;
    - the report lists none of the excluded paths.
-6. Restore the database (removes the junk rows): stop the backend, then from the repo root
-   (connection values are read from user-secrets, as in `scripts/backup.ps1`):
-   ```powershell
-   $backup = '<file from the Backup OK line>'
-   $line = dotnet user-secrets list --project BackendApi | Where-Object { $_ -like 'ConnectionStrings:*' } | Select-Object -First 1
-   $kv = @{}
-   foreach ($p in ($line -split ' = ', 2)[1].Split(';')) { if ($p -match '^\s*([^=]+?)\s*=\s*(.*)$') { $kv[$matches[1].ToLower()] = $matches[2] } }
-   $dbHost = if ($kv['host']) { $kv['host'] } else { $kv['server'] }
-   $port   = if ($kv['port']) { $kv['port'] } else { '5432' }
-   $user   = if ($kv['username']) { $kv['username'] } else { $kv['user id'] }
-   $env:PGPASSWORD = $kv['password']
-   try {
-     & 'C:\Program Files\PostgreSQL\18\bin\pg_restore.exe' -h $dbHost -p $port -U $user -d $kv['database'] --clean --if-exists $backup
-     "pg_restore exit: $LASTEXITCODE"
-   } finally {
-     Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue
-   }
-   Remove-Item Env:ZAP_AUTH_HEADER_VALUE, Env:ZAP_AUTH_HEADER_SITE
-   ```
-   Expect exit 0. If it hangs, GeoServer may hold a lock: `docker stop geoserver` and retry.
-7. Record each finding as a line in `planning/backlog.md` or as a task.
+6. Clear the ZAP variables: `Remove-Item Env:ZAP_AUTH_HEADER_VALUE, Env:ZAP_AUTH_HEADER_SITE`.
+   Restore the database (removes the junk rows): stop the backend, then from the repo root run
+   `.\scripts\restore.ps1 '<file from the Backup OK line>'` and expect `Restore OK`.
+   If it hangs, GeoServer may hold a lock: `docker stop geoserver` and retry.
+7. Record each finding per root CLAUDE.md Task intake (open weaknesses → `planning/security.md`, never a public issue).

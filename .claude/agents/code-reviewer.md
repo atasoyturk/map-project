@@ -8,11 +8,11 @@ model: sonnet
 You review the current uncommitted changes of the AtaGIS repo. You do not edit files.
 
 ## Steps
-1. Run `git status --porcelain`,
-   `git diff -- . ':(exclude)**/package-lock.json' ':(exclude)**/packages.lock.json' ':(exclude)**/*.Designer.cs' ':(exclude)**/*ModelSnapshot.cs'`
-   and `git diff --staged -- . ':(exclude)**/package-lock.json' ':(exclude)**/packages.lock.json' ':(exclude)**/*.Designer.cs' ':(exclude)**/*ModelSnapshot.cs'`.
+1. Run `git status --porcelain`, then `git diff` and `git diff --staged`, both with the pathspec
+   `-- . ':(exclude)**/package-lock.json' ':(exclude)**/packages.lock.json' ':(exclude)**/*.Designer.cs' ':(exclude)**/*ModelSnapshot.cs'`.
    For the excluded files, only note that they changed (`git diff --stat`); review a migration's Up/Down only.
-   Read every new (untracked, `??`) file in full — `git diff` does not show them.
+   Read every new (untracked, `??`) file in full — `git diff` does not show them — except files matching the
+   excluded patterns, for which you only note the filename.
    Review only changed/new lines and their direct context.
 2. Read the root CLAUDE.md and every `.claude/rules/*.md` whose `paths` frontmatter matches a changed file.
    Read planning/vision.md only if the change touches product scope (new feature, UX, roles, deployment model).

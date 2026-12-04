@@ -21,7 +21,9 @@
       "PowerShell(*UserSecrets*)",
       "Read(~/AppData/Roaming/Microsoft/UserSecrets/**)",
       "Bash(*backup.ps1*)",
-      "PowerShell(*backup.ps1*)"
+      "PowerShell(*backup.ps1*)",
+      "Bash(*restore.ps1*)",
+      "PowerShell(*restore.ps1*)"
     ],
     "ask": [
       "Bash(git push:*)",

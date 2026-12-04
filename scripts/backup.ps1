@@ -1,5 +1,5 @@
 # Local pre-migration DB backup. Usage: .\scripts\backup.ps1
-# Restore (destructive): pg_restore -h <host> -U <user> -d <db> --clean --if-exists <file>
+# Restore (destructive): .\scripts\restore.ps1 <file>
 
 $bin = 'C:\Program Files\PostgreSQL\18\bin'
 $line = dotnet user-secrets list --project "$PSScriptRoot\..\BackendApi" |

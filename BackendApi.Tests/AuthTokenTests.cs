@@ -1,6 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Net.Http.Json;
+using BackendApi.DTOs.Auth;
 using BackendApi.Tests.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
@@ -54,6 +55,19 @@ public sealed class AuthTokenTests : ApiTestBase
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         await WithDbAsync(async db => Assert.False(await db.Users.AnyAsync(u => u.Email == email)));
+    }
+
+    // The user list is for employees (admin-created accounts) only, never anonymous callers.
+    [Fact]
+    public async Task UserLookup_AnonymousGets401_EmployeeGets200()
+    {
+        var anonymous = await CreateAnonymousClient().GetAsync("/api/users/lookup");
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+
+        var (userId, client) = await CreateUserAsync([Roles.BasicUser]);
+        var users = await client.GetFromJsonAsync<List<UserLookupDto>>("/api/users/lookup");
+
+        Assert.Contains(users!, u => u.Id == userId);
     }
 
     // A token issued before deactivation must stop working on every authenticated endpoint.

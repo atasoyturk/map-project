@@ -7,6 +7,7 @@ env:
       includePaths:
         - "http://localhost:5130.*"
       # Endpoints that call public OSRM / Overpass. The OpenAPI job does not import excluded endpoints.
+      # Update when an endpoint starts calling IOsrmService, IOverpassClient or IThematicMapService.
       excludePaths:
         - "http://localhost:5130/api/analysis/isochrone.*"
         - "http://localhost:5130/api/analysis/location-report.*"

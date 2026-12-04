@@ -43,9 +43,13 @@ so even the baseline scan leaves junk rows and users in the database.
    $port   = if ($kv['port']) { $kv['port'] } else { '5432' }
    $user   = if ($kv['username']) { $kv['username'] } else { $kv['user id'] }
    $env:PGPASSWORD = $kv['password']
-   & 'C:\Program Files\PostgreSQL\18\bin\pg_restore.exe' -h $dbHost -p $port -U $user -d $kv['database'] --clean --if-exists $backup
-   "pg_restore exit: $LASTEXITCODE"
-   Remove-Item Env:PGPASSWORD, Env:ZAP_AUTH_HEADER_VALUE, Env:ZAP_AUTH_HEADER_SITE
+   try {
+     & 'C:\Program Files\PostgreSQL\18\bin\pg_restore.exe' -h $dbHost -p $port -U $user -d $kv['database'] --clean --if-exists $backup
+     "pg_restore exit: $LASTEXITCODE"
+   } finally {
+     Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue
+   }
+   Remove-Item Env:ZAP_AUTH_HEADER_VALUE, Env:ZAP_AUTH_HEADER_SITE
    ```
    Expect exit 0. If it hangs, GeoServer may hold a lock: `docker stop geoserver` and retry.
 7. Record each finding as a line in `planning/backlog.md` or as a task.

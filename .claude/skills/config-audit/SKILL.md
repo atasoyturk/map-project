@@ -16,6 +16,7 @@ Files: CLAUDE.md, SECURITY.md, .claude/rules/**, .claude/settings.json, .claude/
 - Verify every concrete claim (paths, file/class/function names, routes, commands, flags, known exceptions,
   counts) with Grep/Glob. Open a source file only if a claim cannot be checked otherwise.
 - Issue references (`#n`): check with `gh issue view <n> --json state,title`; a missing or closed issue is stale.
+  Old task IDs (letter + number) and `phase:*` labels are stale: issues are referenced by number, labels are `area:*`.
 - These files are committed to a public repo: flag any exploitable detail of an open weakness in them. Never quote
   `planning/security.md` in the report.
 - Do not run builds or tests.

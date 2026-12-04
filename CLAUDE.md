@@ -14,8 +14,9 @@
 ## Task intake
 - Tasks are GitHub Issues (public repo). Check overlap with `gh issue list --state all --search "<keywords>"` and only the
   directly relevant issues, `planning/backlog.md` and `planning/security.md`; do not audit the codebase.
-- If covered, report the existing issue number and stop. Otherwise create one issue with `gh issue create`: exactly one
-  `phase:*` label, plus `hardening` / `bug` / `blocked` where they apply. Issue number order is priority order.
+- If covered, report the existing issue number and stop. Otherwise create one issue with `gh issue create`: a plain
+  title (no ID prefix), exactly one `area:*` label, plus `hardening` / `bug` / `blocked` where they apply; a milestone
+  only if the user names one. Issue number order is priority order.
 - Exploitable details of a still-open weakness (versions, exposed ports, unvalidated parameters, bypasses, DoS recipes)
   never go into an issue, a commit message or any committed file. Keep them in local `planning/security.md` (S entry)
   until fixed; a public issue, if any, gets a sanitized body that points to the S entry.

@@ -20,7 +20,8 @@ Talk to the user in **Turkish**, briefly. Code, commits and planning files stay 
   If a given issue has an open blocker or the `blocked` label, stop and tell the user which issue blocks it.
 - Read the issue with `gh issue view <n>`. If its body points to an S entry, read that entry in
   `planning/security.md` too; `planning/backlog.md` only if the issue points to it.
-- Working tree must be clean and on `main`; create `fix/<short-name>` for bugs, `feat/<short-name>` otherwise.
+- Working tree must be clean and on `main`; create `fix/<issue#>-<short-name>` for bugs, `feat/<issue#>-<short-name>`
+  otherwise (an S entry has no issue: `<fix|feat>/<short-name>`).
 
 ## 2. Plan (gate 1 — wait for the user)
 - For a bug: state the root cause in 1–2 lines. If you cannot reproduce or locate it, ask targeted questions.

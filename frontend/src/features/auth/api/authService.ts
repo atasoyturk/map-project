@@ -11,10 +11,3 @@ export function login(apiFetch: ApiFetch, credentials: AuthCredentials) {
     body:   JSON.stringify(credentials),
   });
 }
-
-export function register(apiFetch: ApiFetch, credentials: AuthCredentials) {
-  return apiFetch("/api/auth/register", {
-    method: "POST",
-    body:   JSON.stringify(credentials),
-  });
-}

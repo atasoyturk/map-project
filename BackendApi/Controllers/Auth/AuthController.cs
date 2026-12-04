@@ -27,13 +27,6 @@ public sealed class AuthController : ControllerBase
         _permissionService  = permissionService;
     }
 
-    [HttpPost("register")]
-    public async Task<IActionResult> Register([FromBody] RegisterRequestDto request)
-    {
-        var success = await _userService.RegisterAsync(request);
-        return success ? Created(string.Empty, null) : Conflict("Bu e-posta adresi zaten kayıtlı.");
-    }
-
     [HttpPost("login")]
     public async Task<ActionResult<LoginResponseDto>> Login([FromBody] LoginRequestDto request)
     {

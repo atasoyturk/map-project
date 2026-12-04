@@ -4,8 +4,8 @@
 Only `http://localhost:5130` is in scope; Nominatim (called by the frontend) and endpoints that call public
 OSRM / Overpass are excluded. Active scan: only after E5 (rate limiting) and E8 (JWT cookie).
 
-The OpenAPI import sends real requests, including POST/PUT/DELETE and `POST /api/auth/register`,
-so even the baseline scan leaves junk rows and users in the database.
+The OpenAPI import sends real requests, including POST/PUT/DELETE, so even the baseline scan leaves
+junk rows in the database.
 
 ## Run
 1. Back up the database: `.\scripts\backup.ps1` and note the file from the `Backup OK` line.
@@ -32,7 +32,7 @@ so even the baseline scan leaves junk rows and users in the database.
      returned 200; a 401 there means the token was not sent or has expired);
    - the backend log shows `OnTokenValidated` user queries during the scan, not only before it;
    - the report lists none of the excluded paths.
-6. Restore the database (removes the junk rows/users): stop the backend, then from the repo root
+6. Restore the database (removes the junk rows): stop the backend, then from the repo root
    (connection values are read from user-secrets, as in `scripts/backup.ps1`):
    ```powershell
    $backup = '<file from the Backup OK line>'

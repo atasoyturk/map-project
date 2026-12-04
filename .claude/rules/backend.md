@@ -18,7 +18,7 @@ Controller → Service (interface + implementation, registered in `Program.cs`) 
   - `Entities/Common` (`BaseEntity`) and `Entities/Team` have no matching controller/service folder.
 - Controllers stay thin: read user info, call the service, map the result to an HTTP response. No business logic or DB access.
 - Controllers inherit `ApiControllerBase` (`[Authorize]`, `GetUserId()`, `GetTeamId()`, `GetUserRoles()`, `HasAdminAccess()`).
-  Exception: `AuthController` (anonymous login/register) inherits `ControllerBase`.
+  Exception: `AuthController` (anonymous login) inherits `ControllerBase`.
 - Request/response shapes are DTOs (`sealed record` or `sealed class`). Never return entities from controllers.
 - New service → interface `IXService` + `XService`, register with `AddScoped` in `Program.cs`.
   Exception: `RouteSimulationService` is a singleton; it must use `IServiceScopeFactory` for DB access.

@@ -1,5 +1,5 @@
 import { useState, type SyntheticEvent } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth }     from "../context/AuthContext";
 import { GlobeCanvas } from "../components/GlobeCanvas";
 import { login as loginRequest } from "../api/authService";
@@ -104,11 +104,6 @@ export function LoginPage() {
               {isLoading ? "Giriş yapılıyor..." : "Giriş Yap"}
             </button>
           </form>
-
-          <p style={{ fontSize: 13, color: "#64748b", textAlign: "center", marginTop: 24 }}>
-            Hesabınız yok mu?{" "}
-            <Link to="/register" style={{ color: "#030c21", fontWeight: 500 }}>Kayıt olun</Link>
-          </p>
         </div>
 
       </div>

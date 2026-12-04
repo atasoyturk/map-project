@@ -44,6 +44,18 @@ public sealed class AuthTokenTests : ApiTestBase
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
+    // Users are created by an admin only; the old anonymous register endpoint must not exist.
+    [Fact]
+    public async Task Register_Anonymous_IsRejectedAndCreatesNoUser()
+    {
+        var email = $"selfreg-{Guid.NewGuid():N}@test.local";
+
+        var response = await CreateAnonymousClient().PostAsJsonAsync("/api/auth/register", new { email, password = Password });
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        await WithDbAsync(async db => Assert.False(await db.Users.AnyAsync(u => u.Email == email)));
+    }
+
     // A token issued before deactivation must stop working on every authenticated endpoint.
     [Theory]
     [InlineData("/api/users/lookup")] // [Authorize] only

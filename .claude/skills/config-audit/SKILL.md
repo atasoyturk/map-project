@@ -11,7 +11,7 @@ Read-only until the user picks rows.
 Files: CLAUDE.md, .claude/rules/**, .claude/settings.json, .claude/skills/next/SKILL.md,
 .claude/agents/code-reviewer.md.
 
-- Find the last audit: `git log -1 --grep="Sync agent config with code" --format=%H`.
+- Find the last audit: `git log -1 -i --grep="sync agent config with code" --format=%H`.
   If found, verify only claims that mention paths in `git diff --stat <hash>..HEAD`; otherwise verify all.
 - Verify every concrete claim (paths, file/class/function names, routes, commands, flags, known exceptions,
   counts) with Grep/Glob. Open a source file only if a claim cannot be checked otherwise.
@@ -30,4 +30,4 @@ Never add a row without evidence. Stop and wait.
 ## 3. Apply (only after the user picks rows)
 - Apply only the picked rows, exactly as approved. The user approves each config edit when prompted;
   never add a permission rule to skip that.
-- Commit only the touched config files with the subject "Sync agent config with code". Do not push.
+- Commit only the touched config files with the subject "chore(config): sync agent config with code". Do not push.

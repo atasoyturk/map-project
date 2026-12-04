@@ -29,7 +29,8 @@
 5. For non-trivial tasks, propose a short plan first and wait for approval.
 6. The rules in this file and `.claude/rules/` apply to new code; places where existing code breaks them are known inconsistencies — do not fix them unasked.
 7. Before committing, run the `code-reviewer` agent on the changes ONCE; fix every valid BLOCKER and in-scope SHOULD FIX. Do not re-run the reviewer in a loop; if you applied the fixes and the build passes, proceed to commit.
-8. Commit messages: short imperative subject only. No "Co-Authored-By" or other trailers.
+8. Commit messages (Conventional Commits): `type(scope)?: imperative subject`, type one of
+   feat|fix|test|docs|refactor|ci|chore. Subject only. No "Co-Authored-By" or other trailers.
 9. Backend bug fixes start with a failing test that reproduces the bug; new backend logic ships with tests. A failing-first test must fail for the expected reason — read the error before writing the fix. If a test cannot be fixed in 2 attempts, STOP and ask the user to avoid infinite loops.
 
 ## Product

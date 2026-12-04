@@ -34,5 +34,5 @@ paths:
 
 ## Out of product scope
 - `features/company` and the fleet parts of transit (vehicles, shipments, live simulation) are kept but out of scope —
-  do not extend or refactor unless asked. Transit stops, trip planning and isochrone ARE in scope.
+  do not extend or refactor unless asked. Trip planning and isochrone ARE in scope (transit stops: root CLAUDE.md → Product).
 - Fleet UI is hidden with `FLEET_ENABLED` in `src/shared/featureFlags.ts`. Gate any fleet-related UI with it; never delete fleet code.

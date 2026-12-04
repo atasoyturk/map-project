@@ -44,6 +44,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             services.RemoveAll<IOverpassClient>();
             services.AddSingleton<FakeOverpassClient>();
             services.AddSingleton<IOverpassClient>(sp => sp.GetRequiredService<FakeOverpassClient>());
+
+            services.AddSingleton<FakeGeoServerHandler>();
+            services.AddHttpClient("GeoServer")
+                .ConfigurePrimaryHttpMessageHandler(sp => sp.GetRequiredService<FakeGeoServerHandler>());
         });
     }
 }

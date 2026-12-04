@@ -76,12 +76,15 @@ builder.Services
                 return Task.CompletedTask;
             },
             // Tokens of deactivated or deleted users stop working immediately, not after expiry.
+            // Role, permission, team and admin claims are re-read from the database on every request.
             OnTokenValidated = async context =>
             {
                 var userIdValue = context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
                 var users       = context.HttpContext.RequestServices.GetRequiredService<IUserRepository>();
 
-                if (!int.TryParse(userIdValue, out var userId) || !await users.IsActiveAsync(userId))
+                if (!int.TryParse(userIdValue, out var userId) || !await users.IsActiveAsync(userId)
+                    || context.Principal!.Identity is not ClaimsIdentity identity
+                    || !await TokenClaimsRefresher.RefreshAsync(identity, userId, context.HttpContext.RequestServices))
                     context.Fail("User is inactive.");
             }
         };

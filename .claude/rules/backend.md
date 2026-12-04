@@ -32,8 +32,9 @@ Controller → Service (interface + implementation, registered in `Program.cs`) 
   A new permission needs: seed entry in `Data/Seed/`, policy in `Program.cs`, and role mapping — **ask first**.
 - New code must authorize by permission (or `admin_access`), never by role name — the role set will be simplified (see `planning/vision.md`).
 - JWT carries the user's effective permissions as `permission` claims, plus a separate `admin_access` claim
-  (`"true"`) for admins; built in `JwtTokenService`, issued at login.
-  Permission changes take effect after the user logs in again.
+  (`"true"`) for admins; built only by `IUserService.GetAccessClaimsAsync`, used at login (`JwtTokenService`) and by the refresh below.
+  `OnTokenValidated` (`TokenClaimsRefresher`) re-reads role, permission, `team_id` and `admin_access` claims from the
+  DB on every request, so changes take effect without re-login (SignalR hub connections: only at connect).
 - Geographic limits: create/update of drawn features, POIs, stops and annotations must check
   `IGeoPermissionService.IsWithinBoundaryAsync` / `EnsureWithinBoundaryAsync`.
   Admins (`admin_access`, passed as `HasAdminAccess()`) are exempt; the exemption lives only in `GeoPermissionService` — do not add

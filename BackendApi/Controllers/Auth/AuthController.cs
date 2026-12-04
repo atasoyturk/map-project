@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using BackendApi.DTOs.Auth;
 using BackendApi.Repositories;
 using BackendApi.Services.Auth;
-using BackendApi.Services.Permission;
 
 namespace BackendApi.Controllers.Auth;
 
@@ -13,18 +12,15 @@ public sealed class AuthController : ControllerBase
     private readonly IUserRepository    _userRepository;
     private readonly IUserService       _userService;
     private readonly ITokenService      _tokenService;
-    private readonly IPermissionService _permissionService;
 
     public AuthController(
         IUserRepository    userRepository,
         IUserService       userService,
-        ITokenService      tokenService,
-        IPermissionService permissionService)
+        ITokenService      tokenService)
     {
         _userRepository     = userRepository;
         _userService        = userService;
         _tokenService       = tokenService;
-        _permissionService  = permissionService;
     }
 
     [HttpPost("login")]
@@ -34,13 +30,8 @@ public sealed class AuthController : ControllerBase
         if (user is null || !user.IsActive || user.IsDeleted || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             return Unauthorized();
 
-        var roles          = await _userService.GetUserRolesAsync(user.Id);
-        var permissions    = (await _permissionService.GetEffectivePermissionsAsync(user.Id))
-                                 .Where(p => p.IsGranted)
-                                 .Select(p => p.Name)
-                                 .ToList();
-        var hasAdminAccess = permissions.Contains("admin_access");
-        var token          = _tokenService.GenerateToken(user.Id.ToString(), user.Email, roles, permissions, user.TeamId, hasAdminAccess);
+        var accessClaims = await _userService.GetAccessClaimsAsync(user.Id);
+        var token        = _tokenService.GenerateToken(user.Id.ToString(), user.Email, accessClaims!);
         return Ok(new LoginResponseDto(token));
     }
 }

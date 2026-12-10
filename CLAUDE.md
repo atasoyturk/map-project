@@ -17,6 +17,9 @@
 - If covered, report the existing issue number and stop. Otherwise create one issue with `gh issue create`: a plain
   title (no ID prefix), exactly one `area:*` label, plus `hardening` / `bug` / `blocked` where they apply; a milestone
   only if the user names one. Issue number order is priority order.
+- Dependencies: native blocked-by link (`gh api -X POST repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by
+  -F issue_id=<numeric id of the blocker, not its number>`), never the blocked label (external conditions only).
+  Notes for /next go in the issue body, never in comments.
 - Exploitable details of a still-open weakness (versions, exposed ports, unvalidated parameters, bypasses, DoS recipes)
   never go into an issue, a commit message or any committed file. Keep them in local `planning/security.md` (S entry)
   until fixed; a public issue, if any, gets a sanitized body that points to the S entry.
